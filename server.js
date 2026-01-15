@@ -5,7 +5,6 @@ const path = require('path');
 const { URL } = require('url');
 
 const PORT = process.env.PORT || 8080;
-const GROQ_API_KEY = process.env.GROQ_API_KEY || '';
 
 // MIME types
 const mimeTypes = {
@@ -284,7 +283,8 @@ function analyzeNews(text, title, personName) {
 
 // 使用 Groq API 生成道歉文
 async function generateApologyWithAI(newsContent, personName, title) {
-  if (!GROQ_API_KEY) {
+  const apiKey = process.env.GROQ_API_KEY;
+  if (!apiKey) {
     throw new Error('未設定 GROQ_API_KEY 環境變數');
   }
 
@@ -331,7 +331,7 @@ ${newsContent}
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${GROQ_API_KEY}`
+        'Authorization': `Bearer ${apiKey}`
       }
     };
 
