@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>道歉信生成器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>道歉信生成器</h1>
+      <p class="subtitle">為任何情況生成真誠且深思熟慮的道歉。</p>
+    </header>
+
+    <main>
+      <!-- 新聞連結輸入區塊 -->
+      <div class="news-input-section">
+        <div class="section-header">
+          <span class="section-icon">📰</span>
+          <h3>從新聞生成道歉文</h3>
+        </div>
+        <p class="section-hint">貼上新聞連結，自動分析事件並生成教科書式道歉文</p>
+        <div class="news-input-group">
+          <input type="url" id="newsUrl" placeholder="貼上新聞連結，例如：https://www.ettoday.net/news/..." class="news-url-input">
+        </div>
+        <div class="news-input-group" style="margin-top: 12px;">
+          <input type="text" id="publicFigureName" placeholder="輸入該道歉的公眾人物名稱，例如：Ella陳嘉樺、徐乃麟..." class="news-url-input">
+          <button type="button" id="analyzeNewsBtn" class="btn-analyze">
+            <span class="btn-analyze-text">分析新聞</span>
+            <span class="btn-analyze-loading" style="display: none;">分析中...</span>
+          </button>
+        </div>
+        <div id="newsAnalysisResult" class="news-analysis-result" style="display: none;">
+          <div class="analysis-header">
+            <span class="analysis-icon">✨</span>
+            <span>新聞分析結果</span>
+          </div>
+          <div class="analysis-content">
+            <div class="analysis-item">
+              <label>公眾人物</label>
+              <span id="analyzedPerson">-</span>
+            </div>
+            <div class="analysis-item">
+              <label>事件摘要</label>
+              <span id="analyzedEvent">-</span>
+            </div>
+            <div class="analysis-item">
+              <label>受影響對象</label>
+              <span id="analyzedVictim">-</span>
+            </div>
+          </div>
+          <button type="button" id="useAnalysisBtn" class="btn-use-analysis">使用此分析生成道歉文</button>
+        </div>
+      </div>
+
+      <div class="divider">
+        <span>或手動填寫</span>
+      </div>
+
+      <form id="apologyForm">
+        <div class="form-group">
+          <label for="recipient">你要向誰道歉？</label>
+          <input type="text" id="recipient" placeholder="例如：朋友、家人、同事、客戶..." required>
+        </div>
+
+        <div class="form-group">
+          <label for="reason">你為什麼要道歉？</label>
+          <input type="text" id="reason" placeholder="例如：遲到、忘記重要日子、說錯話..." required>
+        </div>
+
+        <div class="form-group">
+          <label for="context">有任何額外的上下文或細節嗎？</label>
+          <textarea id="context" rows="4" placeholder="提供更多背景資訊，讓道歉信更加個人化..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="format">道歉的格式</label>
+          <select id="format" required>
+            <option value="">選擇一個選項</option>
+            <option value="publicFigure">🌟 公眾人物（教科書式）</option>
+            <option value="formal">正式</option>
+            <option value="casual">輕鬆</option>
+            <option value="heartfelt">真摯感人</option>
+            <option value="professional">專業商務</option>
+            <option value="humorous">幽默風趣</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-generate">
+          <span class="btn-text">生成道歉信</span>
+          <span class="btn-loading" style="display: none;">生成中...</span>
+        </button>
+      </form>
+
+      <div id="result" class="result-container" style="display: none;">
+        <h2 class="result-title">由AI生成的文本</h2>
+        <div class="result-section">
+          <span class="result-label">輸入</span>
+          <p id="inputSummary" class="input-summary"></p>
+        </div>
+        <div class="result-section">
+          <span class="result-label">輸出</span>
+          <div id="apologyContent" class="apology-content"></div>
+        </div>
+        <div class="result-actions">
+          <button id="copyBtn" class="btn-copy">複製內容</button>
+          <button id="regenerateBtn" class="btn-regenerate">重新生成</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 公眾人物道歉範例 -->
+    <section class="examples-section">
+      <h2>公眾人物道歉教科書</h2>
+      <p class="section-desc">參考這些真誠的道歉範例，學習如何撰寫有誠意的道歉信</p>
+      
+      <div class="example-cards">
+        <div class="example-card">
+          <div class="card-header">
+            <span class="card-badge">教科書範例</span>
+            <h3>Ella 陳嘉樺</h3>
+            <p class="card-meta">2021年 · 冒犯布農族文化事件</p>
+          </div>
+          <div class="card-content">
+            <p>在這邊我要鄭重向布農族的朋友們道歉，前幾天做宣傳被媒體問到如果電影票房破五千萬要有什麼表示，</p>
+            <p>我開了一個玩笑，想商請五月天穿族服報戰功，只單穿上衣，下半身請大家自己想像。</p>
+            <p><strong>因為自己不了解布農族文化，以及報戰功對布農狩獵文化的重要性，說出這一個既無知又沒有禮貌的無聊玩笑讓布農族的朋友很不舒服，</strong></p>
+            <p><strong>身為公眾人物，我要更注意自己的言行，我應該要更了解不同的族群文化，才不會在不了解中傷害到對方。</strong></p>
+            <p>再次向布農族的朋友們表達內心歉意，對五月天的不禮貌喊話，我也深深的道歉</p>
+            <p class="signature">對不起<br>Ella 陳嘉樺</p>
+          </div>
+          <div class="card-analysis">
+            <h4>✓ 道歉要素分析</h4>
+            <ul>
+              <li><span class="check">✓</span> 明確指出道歉對象</li>
+              <li><span class="check">✓</span> 具體描述錯誤行為</li>
+              <li><span class="check">✓</span> 承認自己的無知與不當</li>
+              <li><span class="check">✓</span> 反省公眾人物責任</li>
+              <li><span class="check">✓</span> 表達改進承諾</li>
+              <li><span class="check">✓</span> 真誠簡潔，不找藉口</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="example-card negative">
+          <div class="card-header">
+            <span class="card-badge bad">反面教材</span>
+            <h3>徐乃麟、曾國城</h3>
+            <p class="card-meta">2025年 · 黃子佼事件發言</p>
+          </div>
+          <div class="card-content">
+            <p>「經過這兩天不斷地自我檢視與反省，我深刻認知到身為公眾人物，每一次對外的發言都應該肩負起相對應的社會責任...」</p>
+            <p>「前幾天在媒體聯訪中所發表的言論，未顧及社會觀感，也未用同理心看待這事件，造成大家心中不悅與不滿，深感抱歉。」</p>
+          </div>
+          <div class="card-analysis bad">
+            <h4>✗ 問題分析</h4>
+            <ul>
+              <li><span class="cross">✗</span> 未提及具體事件與當事人</li>
+              <li><span class="cross">✗</span> 避重就輕，模糊焦點</li>
+              <li><span class="cross">✗</span> 缺乏對受害者的同理</li>
+              <li><span class="cross">✗</span> 被質疑為公關操作</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="apology-formula">
+        <h3>教科書式道歉公式</h3>
+        <div class="formula-steps">
+          <div class="formula-step">
+            <span class="step-num">1</span>
+            <div class="step-info">
+              <strong>明確道歉對象</strong>
+              <p>直接點名向誰道歉</p>
+            </div>
+          </div>
+          <div class="formula-step">
+            <span class="step-num">2</span>
+            <div class="step-info">
+              <strong>具體描述錯誤</strong>
+              <p>說明自己做了什麼</p>
+            </div>
+          </div>
+          <div class="formula-step">
+            <span class="step-num">3</span>
+            <div class="step-info">
+              <strong>承認問題所在</strong>
+              <p>解釋為何這是錯的</p>
+            </div>
+          </div>
+          <div class="formula-step">
+            <span class="step-num">4</span>
+            <div class="step-info">
+              <strong>表達改進承諾</strong>
+              <p>說明未來如何避免</p>
+            </div>
+          </div>
+          <div class="formula-step">
+            <span class="step-num">5</span>
+            <div class="step-info">
+              <strong>真誠結尾</strong>
+              <p>簡潔有力的道歉</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 使用步驟說明 -->
+    <section class="how-to-use">
+      <h2>開始使用很簡單</h2>
+      <div class="steps-container">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <p>填寫你要向誰道歉，例如：朋友、家人、同事或客戶。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <p>描述你為什麼要道歉，說明事情的經過。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <p>提供額外的背景資訊或細節，讓道歉信更加個人化。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <p>選擇道歉的格式：正式、輕鬆、真摯感人、專業商務或幽默風趣。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">5</div>
+          <div class="step-content">
+            <p>點擊生成，獲取由AI生成的真誠道歉信。</p>
+          </div>
+        </div>
+      </div>
+      <a href="#apologyForm" class="btn-start">開始使用</a>
+    </section>
+
+    <footer>
+      <p>道歉信生成器 - 幫助你表達真誠的歉意</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
