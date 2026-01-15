@@ -1,0 +1,20 @@
+{
+  "name": "apology-generator",
+  "version": "1.0.0",
+  "description": "AI-powered Apology Generator",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "apology",
+    "generator",
+    "ai",
+    "news"
+  ],
+  "author": "",
+  "license": "ISC"
+}

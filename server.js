@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { URL } = require('url');
 
-const PORT = 8080;
+const PORT = process.env.PORT || 8080;
 const GROQ_API_KEY = process.env.GROQ_API_KEY || '';
 
 // MIME types
